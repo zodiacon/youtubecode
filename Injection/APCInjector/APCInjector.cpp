@@ -39,8 +39,7 @@ int main(int argc, const char* argv[]) {
 		return 1;
 	}
 
-	HANDLE hProcess = OpenProcess(PROCESS_VM_WRITE | PROCESS_VM_OPERATION |
-		PROCESS_CREATE_THREAD, FALSE, pid);
+	HANDLE hProcess = OpenProcess(PROCESS_VM_WRITE | PROCESS_VM_OPERATION, FALSE, pid);
 	if (!hProcess) {
 		printf("Error opening process (%u)\n", GetLastError());
 		return 1;
